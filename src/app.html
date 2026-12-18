@@ -1,0 +1,179 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vetrina · App per Windows</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101217;color:#f5f6fa;font:15px "Segoe UI",sans-serif}button,input,a{font:inherit;color:inherit}button,a{border:0;cursor:pointer;text-decoration:none;background:#292d36;border-radius:10px;padding:11px 16px}button:hover,a:hover{background:#394051}button:disabled{opacity:.55}aside{width:205px;position:fixed;inset:0 auto 0 0;background:#16191f;padding:28px 16px;border-right:1px solid #252933}aside b{font-size:23px;display:block;margin:0 10px 43px}b i{display:inline-block;background:linear-gradient(130deg,#b3f2ea,#6c8aff);padding:0 8px;color:#121923;transform:skew(-10deg);border-radius:8px;margin-right:8px}nav button{display:block;width:100%;text-align:left;background:none;margin:6px 0;padding:13px}nav span{display:inline-block;width:29px;font-size:19px}nav .active{background:#253335;color:#97f2de}aside small{position:absolute;bottom:28px;left:25px}small,p{color:#acb4c3;line-height:1.55}main{margin-left:205px;padding:26px 4vw 60px;max-width:1510px}form{display:flex;gap:8px}input{min-width:0;flex:1;background:#1e212a;border:1px solid #343946;border-radius:11px;padding:13px 18px;outline-color:#80e7ce}.primary{background:#9df2dc;color:#0c2821;font-weight:600}.primary:hover{background:#c9fff2}h1{font-size:30px;letter-spacing:-1px;margin:32px 0 20px}article{position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(circle at 85% 130%,#578de2,transparent 52%),linear-gradient(110deg,#22313e,#244c60 68%,#24556d);padding:32px;margin-bottom:24px}article:after{content:"";position:absolute;right:5%;top:-25px;width:230px;height:230px;border:2px solid #a3fff473;border-radius:35%;transform:rotate(35deg);box-shadow:0 0 0 18px #98eaff21,0 0 0 38px #98eaff18,0 0 0 60px #98eaff12}article .icon{height:135px;position:absolute;right:10%;width:135px;top:21%;z-index:1;transform:rotate(-10deg)}article h2{font-size:34px;margin:9px 0}article p{max-width:57%;color:#e0eaf4;margin:0 0 22px}label{color:#9df2dc;font-size:11px;font-weight:700;letter-spacing:2px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 20px}.chips button{font-size:13px;border-radius:20px;padding:8px 15px}.chips .on{background:#e2e8f4;color:#131722}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}.card{display:flex;align-items:center;text-align:left;gap:16px;background:#1b1e26;border:1px solid #2b303b;padding:20px 16px;min-height:105px;border-radius:15px}.card strong{display:block;margin-bottom:5px}.icon{width:53px;height:53px;object-fit:contain;flex:none}.fallback{display:grid;place-items:center;background:#284951;color:#adf7ea;font-size:24px;border-radius:13px}dialog{background:#1b1f28;border:1px solid #404857;border-radius:20px;color:inherit;width:min(600px,94vw);padding:26px}dialog::backdrop{background:#060912ba;backdrop-filter:blur(5px)}.close{float:right}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;background:#11141b;border-radius:12px;padding:16px;color:#ced6e3}pre:empty{display:none}.row{display:flex;gap:9px;flex-wrap:wrap}.notice{color:#f8cb93}details{margin-top:22px}summary{cursor:pointer;color:#aab5c5}footer{margin-top:30px;color:#949dac;font-size:13px}@media(max-width:850px){aside{position:static;width:auto;padding:10px}aside b,aside small{display:none}nav{display:flex}nav button{text-align:center;padding:6px;font-size:13px}main{margin:0}article:after,article .icon{display:none}article p{max-width:100%}}
+</style>
+<aside><b><i>V</i> Vetrina</b><nav></nav><small>Windows · x64<br>Client indipendente</small></aside>
+<main><form><input id="query" placeholder="Cerca nel Microsoft Store per nome o ID" maxlength="95" required aria-label="Cerca app"><button class="primary">Cerca</button></form>
+<h1></h1><section></section><div class="chips"></div><div id="status" aria-live="polite"></div><div class="grid"></div><details hidden><summary>Output di WinGet</summary><pre id="raw"></pre></details>
+<footer>Origine Microsoft Store · WinGet &nbsp; / &nbsp; Ctrl + K per cercare</footer></main>
+<dialog><button class="close" aria-label="Chiudi">✕</button><div id="info"></div><pre id="more"></pre><div class="row"></div><p id="feedback" aria-live="polite"></p></dialog>
+<script>
+const catalog=[
+  {
+    "id": "9N0DX20HK701",
+    "name": "Windows Terminal",
+    "icon": "https://store-images.s-microsoft.com/image/apps.26229.13926773940052066.8978812d-6c65-429b-835d-2cecd178e2d7.1a6e7f67-0788-40f0-9502-e962a62361cb",
+    "desc": "Terminale Windows è un'applicazione terminale moderna, veloce, efficiente, utile e produttiva per gli utenti che utilizzano shell e strumenti da riga di comando come il prompt dei comandi, PowerShell e WSL. Le funzionalità principali includono più schede, riquadri, supporto di…",
+    "cat": "Sviluppo"
+  },
+  {
+    "id": "9NTM2QC6QWS7",
+    "name": "Lively Wallpaper",
+    "icon": "https://store-images.s-microsoft.com/image/apps.4720.14416131676512756.84314783-1c86-4403-b991-2e1da8525703.bf78340f-7059-4641-8d3f-8a7f740be8c0",
+    "desc": "Bring your monitor to life with animated and interactive wallpapers. Lively Wallpaper is a live wallpaper app for Windows PC that lets you set videos, GIFs, websites, and animated scenes as your desktop wallpaper. Use animated wallpapers on Windows and turn any video or website…",
+    "cat": "Produttività"
+  },
+  {
+    "id": "9NCBCSZSJRSB",
+    "name": "Spotify",
+    "icon": "https://store-images.s-microsoft.com/image/apps.27388.13571498826857201.ebadc309-c05b-4746-9461-e12a3baa05a1.5a0bcc9b-3cb6-46a0-a581-39eda751e247",
+    "desc": "Ami la musica e i podcast? Ascolta i tuoi brani, podcast e album preferiti su Windows con Spotify.\n \nRiproduci i brani che ami in pochi istanti, sfoglia le classifiche oppure scegli una delle nostre playlist curate, divise per genere e mood. Scopri anche nuova musica grazie alle…",
+    "cat": "Intrattenimento"
+  },
+  {
+    "name": "Discord",
+    "id": "XPDC2RH70K22MN",
+    "desc": "Chat, canali vocali e video per gruppi e community.",
+    "cat": "Social"
+  },
+  {
+    "id": "9WZDNCRFJ3TJ",
+    "name": "Netflix",
+    "icon": "https://store-images.s-microsoft.com/image/apps.56161.9007199266246365.1d5a6a53-3c49-4f80-95d7-78d76b0e05d0.a3e87fea-e03e-4c0a-8f26-9ecef205fa7b",
+    "desc": "Vuoi vedere le serie TV e i film di tutto il mondo di cui tutti parlano? È tutto su Netflix.\r\n\r\nAbbiamo serie, film, documentari e speciali stand-up premiati. E con l'app mobile puoi guardare Netflix quando viaggi, quando vai al lavoro o quando vuoi fare una pausa.\r\n\r\nCosa ti…",
+    "cat": "Intrattenimento"
+  },
+  {
+    "id": "9NBLGGH4NNS1",
+    "name": "Programma di installazione app",
+    "icon": "https://store-images.s-microsoft.com/image/apps.55657.13510798887475206.c531deb0-97f8-462f-b826-056fca02c5a1.0ad672b9-f66f-4c4f-9126-ceb1dcc1bcb6",
+    "desc": "Il Programma di installazione app Microsoft semplifica l'installazione delle applicazioni Windows consentendo agli utenti di eseguire il trasferimento locale dei pacchetti di app con un doppio clic, senza la necessità di eseguire script PowerShell o strumenti da riga di comando.…",
+    "cat": "Utilità"
+  },
+  {
+    "id": "9P7KNL5RWT25",
+    "name": "Sysinternals Suite",
+    "icon": "https://store-images.s-microsoft.com/image/apps.13086.14106055032135034.107f3197-03b3-4b1d-8806-e3f6b8c92a35.c79e0ee2-51f4-4601-b7ee-0fefb180d7ea",
+    "desc": "Sysinternals Suite is a bundle of the Sysinternals utilities including Process Explorer, Process Monitor, Sysmon, Autoruns, ProcDump, all of the PsTools, and many more.\n\nThe Sysinternals website was created in 1996 by Mark Russinovich to host his advanced system utilities and…",
+    "cat": "Sviluppo"
+  },
+  {
+    "id": "9NZKPSTSNW4P",
+    "name": "Game Bar",
+    "icon": "https://store-images.s-microsoft.com/image/apps.46958.14474323638833886.4a2816b2-d8f2-49ae-80e4-32141d1d2722.6aca5fc7-3847-465f-a3ce-d218f8848b52",
+    "desc": "Tasto WINDOWS + G con Game Bar: la sovrapposizione di giochi personalizzabile incorporata in Windows 10. Game Bar funziona con la maggior parte dei giochi per PC e offre l'accesso istantaneo ai widget per l'acquisizione e la condivisione dello schermo, la ricerca di nuovi…",
+    "cat": "Giochi"
+  },
+  {
+    "id": "9NBLGGH4QGHW",
+    "name": "Microsoft Sticky Notes",
+    "icon": "https://store-images.s-microsoft.com/image/apps.15542.13510798887395106.c059f161-f43c-4084-b47e-8036e0b7e1ae.44bb0d9f-be05-47dd-870e-a84c6cd7b859",
+    "desc": "Vuoi salvare un elemento per usarlo in futuro? Usa Microsoft Memo. Ti consente di salvare rapidamente elementi per uso futuro, evitandoti interruzioni. Con Memo puoi creare note, input penna, digitare, aggiungere un'immagine, aggiungere una formattazione del testo, inserirle sul…",
+    "cat": "Produttività"
+  },
+  {
+    "id": "9NKSQGP7F2NH",
+    "name": "WhatsApp",
+    "icon": "https://store-images.s-microsoft.com/image/apps.8453.13655054093851568.4a371b72-2ce8-4bdb-9d83-be49894d3fa0.7f3687b9-847d-4f86-bb5c-c73259e2b38e",
+    "desc": "WhatsApp from Meta è un'applicazione di messaggistica completamente gratuita. È utilizzata da oltre due miliardi di persone in più di 180 paesi e garantisce massima semplicità, affidabilità e privacy, quindi potrai usarla per restare in contatto con amici e familiari in tutta…",
+    "cat": "Social"
+  },
+  {
+    "id": "9WZDNCRFHVN5",
+    "name": "Calcolatrice Windows",
+    "icon": "https://store-images.s-microsoft.com/image/apps.38337.9007199266248474.fed2dcad-f741-47ef-9f1e-307a2d51b9c0.f184db99-c5bd-46c8-bce3-207a8b68bdd1",
+    "desc": "Una calcolatrice semplice ma potente, che include diverse modalità (standard, scientifica e programmatore), nonché un convertitore di unità. È lo strumento ideale per verificare un conto, convertire le misure in una ricetta o un altro progetto o risolvere complessi problemi di…",
+    "cat": "Utilità"
+  },
+  {
+    "id": "9WZDNCRFJ3Q8",
+    "name": "Plex",
+    "icon": "https://store-images.s-microsoft.com/image/apps.39826.9007199266246207.2d94aa6f-f148-43d0-9492-34d391164a79.541e8a10-d9a6-405a-9004-38fd4e1c60b2",
+    "desc": "Plex organizes all of your video, music, and photo collections, and gives you instant access to them on all of your devices. \r\n\r\nWith the free Plex Media Server (download for free at www.plex.tv/downloads) software on your home computer and Plex for Windows, you can enjoy all of…",
+    "cat": "Intrattenimento"
+  },
+  {
+    "id": "9WZDNCRFJ3PT",
+    "name": "Lettore multimediale Windows",
+    "icon": "https://store-images.s-microsoft.com/image/apps.15829.9007199266246188.49767e14-de23-47cf-a245-27d480b37671.cff7ea60-38c7-4bb8-8bcb-9a1d3f814667",
+    "desc": "Media Player è progettato per rendere più piacevole l'ascolto e la visione dei contenuti multimediali. Il cuore di Media Player è il suo catalogo musicale completo che permette di esplorare e riprodurre rapidamente la musica, oltre che creare e gestire le playlist. Tutti i…",
+    "cat": "Intrattenimento"
+  },
+  {
+    "id": "9NBLGGH4RSD8",
+    "name": "Arduino IDE",
+    "icon": "https://store-images.s-microsoft.com/image/apps.14931.13510798887551775.c10fff9d-ead5-4a16-aa9c-4e638842c0f4.178c4604-4aa3-4864-b2e0-ee3ad9ceb7ba",
+    "desc": "Arduino is an open-source electronics platform based on easy-to-use hardware and software. It's intended for anyone making interactive projects.\r\n\r\nIMPORTANT: This app performs with core functionality on Windows 10 S but some limited plugins do not work. We are working with…",
+    "cat": "Sviluppo"
+  },
+  {
+    "id": "9NBLGGH516XP",
+    "name": "EarTrumpet",
+    "icon": "https://store-images.s-microsoft.com/image/apps.50298.13510798887629242.fde3f4b7-ddb2-475b-aabf-ff422a1a22df.05f1be7f-4bd8-4c00-8cb9-2e33a7e9d587",
+    "desc": "EarTrumpet è una potente applicazione per il controllo del volume di Windows",
+    "cat": "Utilità"
+  },
+  {
+    "id": "9WZDNCRFJ3T6",
+    "name": "3D Builder",
+    "icon": "https://store-images.s-microsoft.com/image/apps.16540.9007199266246359.68b09e16-8c5a-47c7-aa2a-4ea4fe14a6d1.8e27e8b9-1b1d-41e0-bb46-79b2466ffd7e",
+    "desc": "Visualizza, crea e personalizza oggetti 3D con 3D Builder.\n\n  Scarica numerosi tipi di file 3D e modificali usando una vasta gamma di versatili strumenti facili da utilizzare. Scatta una foto con la tua webcam e convertila in 3D. Personalizza gli oggetti 3D aggiungendo il tuo…",
+    "cat": "Produttività"
+  }
+];
+const $=s=>document.querySelector(s),token=location.hash.slice(1),modal=$('dialog');
+const el=(tag,txt='',cls='')=>{let e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+function button(txt,fn,cls=''){let e=el('button',txt,cls);e.onclick=fn;return e}
+function pic(a){let f=el('span',a.name[0],'fallback icon');if(!a.icon)return f;let i=el('img','','icon');i.alt='';i.onerror=()=>i.replaceWith(f);i.src=a.icon;return i}
+async function call(op,body=''){let r=await fetch('/'+op,{method:'POST',headers:{'X-Vetrina':token},body});let t=await r.text();if(!r.ok)throw Error(t);return t}
+setInterval(()=>call('ping').catch(()=>{}),25000);
+let generation=0,mode=0,detail=0;
+function parse(t){
+ let found=new Map();
+ for(let line of t.split(/\r?\n/)){
+ let m=line.match(/^(.+?)\s+([A-Za-z0-9]{12}|[A-Za-z0-9]{14})(?=\s|$)/);
+ if(!m||!/[0-9]/.test(m[2]))continue;
+ let id=m[2].toUpperCase(),a=catalog.find(x=>x.id===id);
+ found.set(id,a||{id,name:m[1].trim(),cat:'Microsoft Store'})}
+ return [...found.values()]
+}
+function cards(items){$('.grid').replaceChildren(...items.map(a=>{let b=button('',()=>show(a),'card'),d=el('div');d.append(el('strong',a.name),el('small',a.cat));b.append(pic(a),d);return b}))}
+function show(a){
+ const seq=++detail;let op=mode===2?'upgrade':'install';
+ $('#info').replaceChildren(pic(a),el('h2',a.name),el('small','Microsoft Store · '+a.id),el('p',a.desc||''));
+ $('#more').textContent='Caricamento informazioni…';$('#feedback').textContent='';
+ let link=el('a','Scheda ufficiale');link.target='_blank';link.rel='noopener noreferrer';link.href='https://apps.microsoft.com/detail/'+a.id+'?hl=it-IT&gl=IT';
+ let action=button(op==='upgrade'?'Aggiorna':'Installa',async()=>{
+ action.disabled=true;let msg=$('#feedback');msg.textContent='Conferma nella finestra di Windows e attendi…';
+ try{let t=await call(op,a.id);if(seq===detail)msg.textContent='Operazione completata. '+t}
+ catch(e){if(seq===detail)msg.textContent=e.message}
+ finally{action.disabled=false}},'primary');
+ $('.row').replaceChildren(...(mode===1?[]:[action]),link);modal.showModal();
+ call('show',a.id).then(t=>{if(seq===detail)$('#more').textContent=t}).catch(e=>{if(seq===detail)$('#more').textContent=e.message});
+}
+$('.close').onclick=()=>modal.close();
+const pages=['Esplora','Installate','Aggiornamenti','Ricerca'];
+async function go(index,q=''){
+ let seq=++generation;mode=index;$('h1').textContent=index===3?'Risultati per “'+q+'”':pages[index];
+ [...$('nav').children].forEach((b,i)=>b.classList.toggle('active',i===index));
+ for(let k of ['section','.chips','#status','.grid','#raw'])$(k).replaceChildren();
+ $('details').hidden=true;
+ if(index===0){
+ let a=catalog[0],hero=el('article');
+ hero.append(el('label','IN EVIDENZA   /   SVILUPPO'),el('h2',a.name),el('p','PowerShell, prompt dei comandi e Linux in una sola finestra con schede e pannelli.'),button('Scopri l’app  →',()=>show(a),'primary'),pic(a));$('section').append(hero);
+ function filter(c){[...$('.chips').children].forEach(b=>b.classList.toggle('on',b.textContent===c));cards(catalog.filter(x=>c==='Tutte'||x.cat===c))}
+ for(let c of new Set(['Tutte',...catalog.map(x=>x.cat)]))$('.chips').append(button(c,()=>filter(c)));
+ filter('Tutte');return}
+ $('#status').textContent='Consultazione di WinGet…';
+ try{let t=await call(['','list','updates','search'][index],q);if(seq!==generation)return;
+ let items=parse(t);$('#status').textContent=items.length?items.length+' app riconosciute':'Nessuna scheda riconosciuta. Verifica l’output di WinGet.';
+ cards(items);$('#raw').textContent=t;$('details').hidden=false;$('details').open=!items.length}
+ catch(e){if(seq!==generation)return;
+ let matches=index===3?catalog.filter(a=>(a.name+' '+a.id).toLowerCase().includes(q.toLowerCase())):[];
+ $('#status').replaceChildren(el('p',matches.length?'Risultati dalla selezione locale.':'Catalogo WinGet non disponibile o nessun risultato.','notice'),el('pre',e.message),el('p','Al primo uso apri PowerShell ed esegui winget search Spotify --source msstore per leggere le condizioni della fonte. Poi riprova.'));cards(matches)}
+}
+pages.slice(0,3).forEach((p,i)=>{let b=button(p,()=>{$('#query').value='';go(i)});b.prepend(el('span',['◈','▤','↻'][i]));$('nav').append(b)});
+$('form').onsubmit=e=>{e.preventDefault();let q=$('#query').value.trim();if(q)go(3,q)};
+document.onkeydown=e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();$('#query').focus()}};
+go(0)
+</script></html>
